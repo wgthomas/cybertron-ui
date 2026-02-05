@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My App — Cybertron</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Cybertron Design System -->
+    <link rel="stylesheet" href="cybertron.css">
+    <script src="cybertron-components.js"></script>
+</head>
+<body>
+    <div class="cb-container">
+
+        <!-- Header -->
+        <header class="cb-header">
+            <h1>
+                <span class="cb-logo">//</span> My App
+            </h1>
+            <div class="cb-header-meta">
+                <div class="cb-connection">
+                    <div class="cb-dot cb-dot-sm cb-dot-success cb-dot-pulse" id="conn-dot"></div>
+                    <span id="conn-text">Live</span>
+                </div>
+                <span id="last-refresh">Loading...</span>
+                <button class="cb-btn" id="refresh-btn">Refresh</button>
+            </div>
+        </header>
+
+        <!-- Summary Bar -->
+        <div class="cb-summary-bar" id="summary-bar">
+            <div class="cb-summary-card">
+                <div class="cb-summary-value">0</div>
+                <div class="cb-summary-label">Metric A</div>
+            </div>
+            <div class="cb-summary-card">
+                <div class="cb-summary-value success">0</div>
+                <div class="cb-summary-label">Metric B</div>
+            </div>
+            <div class="cb-summary-card">
+                <div class="cb-summary-value">0</div>
+                <div class="cb-summary-label">Metric C</div>
+            </div>
+        </div>
+
+        <!-- Tabs -->
+        <nav class="cb-tabs">
+            <button class="cb-tab active" data-tab="overview">Overview</button>
+            <button class="cb-tab" data-tab="details">Details</button>
+            <button class="cb-tab" data-tab="activity">Activity</button>
+        </nav>
+
+        <!-- Tab: Overview -->
+        <section id="tab-overview" class="cb-tab-content active">
+            <div class="cb-grid">
+
+                <!-- Example Card -->
+                <div class="cb-card cb-card-interactive">
+                    <div class="cb-card-header">
+                        <div class="cb-dot cb-dot-success"></div>
+                        <span class="cb-card-title">Example Service</span>
+                        <span class="cb-badge cb-badge-success">Online</span>
+                    </div>
+                    <div class="cb-card-body">
+                        <div class="cb-card-description">
+                            A sample card showing the standard layout with status dot,
+                            title, badge, and description.
+                        </div>
+                        <div class="cb-card-meta">
+                            <span>Response: 42ms</span>
+                            <span>Category: Core</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Example Panel with Gauge -->
+                <div class="cb-panel">
+                    <div class="cb-panel-header">
+                        <div class="cb-icon cb-icon-purple">&#9889;</div>
+                        <div>
+                            <div class="cb-card-title">Agent Name</div>
+                            <div class="cb-small cb-dim">Subtitle goes here</div>
+                        </div>
+                        <span class="cb-badge cb-badge-success" style="margin-left:auto;">Online</span>
+                    </div>
+
+                    <div class="cb-grid" style="grid-template-columns: 1fr 1fr;">
+                        <!-- Gauge -->
+                        <div class="cb-card-nested cb-center">
+                            <div class="cb-card-label">Utilization</div>
+                            <div id="demo-gauge"></div>
+                            <div class="cb-bold" style="font-size:1.5rem;margin-top:8px;">38%</div>
+                        </div>
+
+                        <!-- Metrics -->
+                        <div class="cb-card-nested">
+                            <div class="cb-card-label">Metrics</div>
+                            <div class="cb-metrics">
+                                <div class="cb-metric">
+                                    <div class="cb-metric-value">24</div>
+                                    <div class="cb-metric-label">Messages</div>
+                                </div>
+                                <div class="cb-metric">
+                                    <div class="cb-metric-value">~45</div>
+                                    <div class="cb-metric-label">Runway</div>
+                                </div>
+                                <div class="cb-metric">
+                                    <div class="cb-metric-value">1.3k</div>
+                                    <div class="cb-metric-label">Avg Tok</div>
+                                </div>
+                                <div class="cb-metric">
+                                    <div class="cb-metric-value">0</div>
+                                    <div class="cb-metric-label">Errors</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Sparkline -->
+                    <div class="cb-card-nested" style="margin-top:var(--cb-space-md);">
+                        <div class="cb-card-label">Token Trend</div>
+                        <div id="demo-sparkline"></div>
+                    </div>
+
+                    <div class="cb-panel-footer">
+                        Last polled: just now
+                    </div>
+                </div>
+
+                <!-- Subsystem List Example -->
+                <div class="cb-card">
+                    <div class="cb-card-label">Subsystems</div>
+                    <div class="cb-sys-list">
+                        <div class="cb-sys-item">
+                            <div class="cb-dot cb-dot-sm cb-dot-success"></div>
+                            <span class="cb-sys-label">Gateway</span>
+                            <span class="cb-sys-value">Running</span>
+                        </div>
+                        <div class="cb-sys-item">
+                            <div class="cb-dot cb-dot-sm cb-dot-success"></div>
+                            <span class="cb-sys-label">Database</span>
+                            <span class="cb-sys-value">Connected</span>
+                        </div>
+                        <div class="cb-sys-item">
+                            <div class="cb-dot cb-dot-sm cb-dot-warning"></div>
+                            <span class="cb-sys-label">Cache</span>
+                            <span class="cb-sys-value">Degraded</span>
+                        </div>
+                        <div class="cb-sys-item">
+                            <div class="cb-dot cb-dot-sm cb-dot-error"></div>
+                            <span class="cb-sys-label">Worker</span>
+                            <span class="cb-sys-value">Down</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Health Bar Example -->
+                <div class="cb-card">
+                    <div class="cb-card-label">Service Health</div>
+                    <div id="demo-health"></div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Tab: Details -->
+        <section id="tab-details" class="cb-tab-content">
+            <div class="cb-empty">
+                <h3>Details Tab</h3>
+                <p>Your content goes here.</p>
+            </div>
+        </section>
+
+        <!-- Tab: Activity -->
+        <section id="tab-activity" class="cb-tab-content">
+            <div class="cb-feed">
+                <div class="cb-feed-item">
+                    <div class="cb-feed-header">
+                        <span class="cb-feed-agent">megatron2</span>
+                        <div class="cb-tags">
+                            <span class="cb-tag">deploy</span>
+                            <span class="cb-tag">dashboard</span>
+                        </div>
+                        <span class="cb-feed-time">5m ago</span>
+                    </div>
+                    <div class="cb-feed-content">
+                        Deployed project-dashboard v2 to Omega Supreme. All 8 services healthy.
+                    </div>
+                </div>
+                <div class="cb-feed-item">
+                    <div class="cb-feed-header">
+                        <span class="cb-feed-agent">skywarp</span>
+                        <div class="cb-tags">
+                            <span class="cb-tag-purple">openclaw</span>
+                        </div>
+                        <span class="cb-feed-time">12m ago</span>
+                    </div>
+                    <div class="cb-feed-content">
+                        Session context at 38% utilization. Gateway running, all subsystems nominal.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <script>
+        // Initialize tabs
+        const tabs = new CbTabs();
+
+        // Render demo gauge
+        document.getElementById('demo-gauge').innerHTML = CbGauge.render(38);
+
+        // Render demo sparkline
+        const demoData = [12000, 15000, 14200, 18000, 22000, 25000, 24000, 28000, 31000];
+        document.getElementById('demo-sparkline').innerHTML = CbSparkline.render(demoData);
+
+        // Render demo health bar
+        document.getElementById('demo-health').innerHTML =
+            CbHealthBar.render(100, { label: 'API Gateway' }) +
+            CbHealthBar.render(85, { label: 'Database', status: 'success' }) +
+            CbHealthBar.render(45, { label: 'Cache Layer' }) +
+            CbHealthBar.render(0, { label: 'Worker Pool' });
+
+        // Example SSE connection (uncomment for real use):
+        // const sse = new CbSSE({
+        //     url: '/api/sse',
+        //     onData: (data) => console.log('SSE data:', data),
+        //     onStatus: (connected) => {
+        //         document.getElementById('conn-dot').classList.toggle('cb-dot-error', !connected);
+        //         document.getElementById('conn-dot').classList.toggle('cb-dot-success', connected);
+        //         document.getElementById('conn-text').textContent = connected ? 'Live' : 'Reconnecting...';
+        //     },
+        // });
+    </script>
+</body>
+</html>
