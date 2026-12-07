@@ -1,6 +1,6 @@
 /*
  * Cybertron Component Library
- * Reusable JS widgets for Cybertron network UIs.
+ * Reusable JS widgets for dashboard-style web UIs.
  *
  * Usage:
  *   <script src="cybertron-components.js"></script>
